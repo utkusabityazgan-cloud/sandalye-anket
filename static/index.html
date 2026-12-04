@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sandalye Konfor & Ergonomi Karar Programı</title>
+  <style>
+    :root {
+      --navy: #0b1f44;
+      --navy-mid: #143268;
+      --primary: #1a448e;
+      --primary-hover: #102e63;
+      --accent: #2563eb;
+      --bg: #eef2f7;
+      --card: #ffffff;
+      --soft: #f8fafc;
+      --border: #d8e1ec;
+      --text: #0f172a;
+      --muted: #475569;
+      --green-bg: #ecfdf5; --green-tx: #065f46; --green-bd: #6ee7b7;
+      --yellow-bg: #fffbeb; --yellow-tx: #92400e; --yellow-bd: #fcd34d;
+      --red-bg: #fef2f2; --red-tx: #991b1b; --red-bd: #fca5a5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text); margin: 0; padding: 24px; min-height: 100vh; line-height: 1.5;
+    }
+    .container {
+      max-width: 1140px; margin: 0 auto; background: var(--card);
+      border-radius: 14px; overflow: hidden;
+      box-shadow: 0 10px 30px rgba(11, 31, 68, 0.10);
+      border: 1px solid var(--border);
+    }
+    header {
+      background: linear-gradient(135deg, #07142e 0%, var(--navy) 50%, var(--navy-mid) 100%);
+      color: #fff; padding: 20px 28px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      border-bottom: 3px solid var(--accent);
+    }
+    header h1 { font-size: 21px; margin: 0; font-weight: 700; letter-spacing: 0.2px; }
+    header .sub { font-size: 12.5px; color: #cbd5e1; margin-top: 3px; display: block; }
+    .main-body { padding: 24px 28px; background: #fbfcfe; }
+    .tabs {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px;
+      background: #f1f5f9; padding: 6px; border-radius: 10px; border: 1px solid var(--border);
+    }
+    .tab-btn {
+      flex: 1; min-width: 170px; padding: 10px 14px; border: none; background: transparent;
+      border-radius: 7px; cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--muted); transition: 0.2s;
+    }
+    .tab-btn:hover { background: #e2e8f0; color: var(--navy); }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff; box-shadow: 0 2px 8px rgba(11, 31, 68, 0.25);
+    }
+    .card {
+      border: 1px solid var(--border);
+      padding: 20px; border-radius: 10px; margin-bottom: 18px; background: #fff;
+      box-shadow: 0 1px 4px rgba(11, 31, 68, 0.04);
+    }
+    .card-soft { background: var(--soft); }
+    h3 {
+      font-size: 15.5px; margin: 0 0 14px; color: var(--navy); font-weight: 700;
+      padding-bottom: 8px; border-bottom: 1px solid #e2e8f0;
+    }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 14px; }
+    label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 5px; color: #334155; }
+    input[type="text"], input[type="number"], input[type="password"], input[type="file"], select, textarea {
+      width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 7px;
+      font-size: 14px; background: #fff; margin-bottom: 12px; transition: 0.15s; color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(26, 68, 142, 0.14); }
+    .btn {
+      background: var(--navy-mid);
+      color: #fff; border: none; padding: 9px 16px; border-radius: 7px;
+      cursor: pointer; font-weight: 600; font-size: 13.5px; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: 0.15s;
+    }
+    .btn:hover { background: var(--navy); }
+    .btn-glass { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.28); }
+    .btn-glass:hover { background: rgba(255,255,255,0.22); }
+    .btn-green { background: #0f766e; }
+    .btn-green:hover { background: #115e59; }
+    .btn-gray { background: #475569; }
+    .btn-gray:hover { background: #334155; }
+    .btn-red { background: #b91c1c; }
+    .btn-red:hover { background: #991b1b; }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; }
+    .scale-row { display: flex; gap: 8px; margin-top: 6px; }
+    .scale-opt {
+      flex: 1; text-align: center; background: #fff; border: 1px solid #cbd5e1;
+      padding: 8px 4px; border-radius: 7px; cursor: pointer; font-size: 13.5px; font-weight: 600; user-select: none; transition: 0.15s;
+    }
+    .scale-opt:hover { border-color: var(--primary); background: #f1f5f9; }
+    .scale-opt:has(input:checked) { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .scale-opt input { display: block; margin: 0 auto 4px; cursor: pointer; accent-color: #fff; }
+    .badge { padding: 14px 18px; border-radius: 9px; font-weight: 700; margin-bottom: 16px; font-size: 14.5px; }
+    .ONAY { background: var(--green-bg); color: var(--green-tx); border: 1px solid var(--green-bd); }
+    .REVIZYON { background: var(--yellow-bg); color: var(--yellow-tx); border: 1px solid var(--yellow-bd); }
+    .RET { background: var(--red-bg); color: var(--red-tx); border: 1px solid var(--red-bd); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat-box {
+      background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--navy-mid);
+      padding: 14px; border-radius: 9px; text-align: left;
+    }
+    .stat-val { font-size: 22px; font-weight: 800; color: var(--navy); }
+    .stat-lbl { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13.5px; background: #fff; }
+    th, td { border: 1px solid #e2e8f0; padding: 10px 12px; text-align: left; }
+    th { background: var(--navy); color: #fff; font-weight: 600; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .hidden { display: none !important; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .q-item { background: #fff; border: 1px solid #e2e8f0; padding: 14px; border-radius: 8px; margin-bottom: 10px; }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; background: #e2e8f0; color: var(--navy); }
+    .chair-preview {
+      display: flex; align-items: center; gap: 18px; background: #fff;
+      border: 1px solid var(--border); padding: 14px; border-radius: 10px; margin-top: 6px;
+    }
+    .chair-thumb-wrap {
+      width: 124px; height: 124px; border-radius: 9px; border: 1px solid var(--border);
+      background: #f8fafc; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0; padding: 6px;
+    }
+    .chair-thumb {
+      max-width: 100%; max-height: 100%; width: auto; height: auto;
+      object-fit: contain; object-position: center center; display: block; margin: auto;
+    }
+    .chair-placeholder {
+      width: 124px; height: 124px; border-radius: 9px; border: 1px dashed #94a3b8;
+      background: #f8fafc; display: flex; align-items: center; justify-content: center;
+      font-size: 38px; color: #94a3b8; flex-shrink: 0;
+    }
+    .model-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .model-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+      display: flex; flex-direction: column; gap: 12px; box-shadow: 0 1px 4px rgba(11,31,68,0.05);
+    }
+    .model-card .chair-thumb-wrap, .model-card .chair-placeholder { width: 100%; height: 190px; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(7, 20, 46, 0.65);
+      display: flex; align-items: center; justify-content: center; z-index: 999; padding: 16px;
+    }
+    .modal-box {
+      background: #fff; border-radius: 12px; max-width: 500px; width: 100%; padding: 24px;
+      box-shadow: 0 20px 50px rgba(7, 20, 46, 0.3); border: 1px solid var(--border);
+    }
+    .copy-row { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
+    .copy-row input { margin-bottom: 0; font-family: Consolas, monospace; font-size: 13.5px; background: #f8fafc; }
+    .chart-row { display: grid; grid-template-columns: 230px 1fr 56px; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 13px; }
+    .chart-label { font-weight: 600; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .chart-track { background: #e2e8f0; height: 14px; border-radius: 99px; overflow: hidden; }
+    .chart-fill { height: 100%; border-radius: 99px; transition: width 0.4s ease; }
+    .chart-val { font-weight: 700; text-align: right; color: var(--navy); }
+    .comment-box { background: #f1f5f9; border-left: 5px solid var(--navy); padding: 16px 18px; border-radius: 8px; margin-bottom: 18px; }
+    .comment-box ul { margin: 8px 0 0; padding-left: 20px; }
+    .comment-box li { margin-bottom: 6px; font-size: 13.5px; color: #1e293b; }
+    @media (max-width: 640px) {
+      body { padding: 8px; }
+      header { padding: 16px; }
+      header h1 { font-size: 18px; }
+      .main-body { padding: 14px; }
+      .card { padding: 14px; }
+      .scale-opt { padding: 10px 2px; font-size: 14px; }
+      .chart-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>🪑 Sandalye Konfor & Ergonomi Karar Programı</h1>
+      <span class="sub" id="ustAltBaslik">Akademik Ergonomi Testi, Müdahale Haritası ve Ürün Onay Sistemi</span>
+    </div>
+    <div class="toolbar" id="ustAraclar">
+      <button class="btn btn-glass btn-sm hidden" id="kilitleBtn" onclick="lockAdmin()">🔒 Paneli Kilitle</button>
+      <button class="btn btn-glass btn-sm" onclick="openShareModal()">🌐 Ekip Paylaşım</button>
+      <button class="btn btn-glass btn-sm" onclick="toggleKatilimciModu()">👁️ Katılımcı Moduna Geç</button>
+      <a class="btn btn-green btn-sm" href="/api/export/csv">📊 Excel (CSV) İndir</a>
+    </div>
+    <button id="cikisKatilimciBtn" class="btn btn-glass btn-sm hidden" onclick="toggleKatilimciModu()">🔒 Yönetici Paneline Dön</button>
+  </header>
+
+  <div class="main-body">
+    <div class="tabs" id="anaSekmeler">
+      <button class="tab-btn active" onclick="showTab('tabGiris', this)">✍️ Anket Sor & Kaydet</button>
+      <button class="tab-btn" onclick="showTab('tabAnaliz', this)">🔒 📊 Sandalye Analizi & Karar</button>
+      <button class="tab-btn" onclick="showTab('tabModeller', this)">🔒 🪑 Sandalye Modelleri & Fotoğraf</button>
+      <button class="tab-btn" onclick="showTab('tabSorular', this)">🔒 📝 Soruları Ekle / Çıkar</button>
+    </div>
+
+    <!-- 1. ANKET SOR & KAYDET -->
+    <div id="tabGiris">
+      <div class="card card-soft">
+        <div class="row" id="modelSecimSatiri" style="align-items:end;">
+          <div>
+            <label>Hangi Sandalye İçin Yanıt Giriyorsunuz?</label>
+            <select id="anketModelSelect" onchange="updateSelectedChairPreview('anket')"></select>
+          </div>
+          <div style="margin-bottom:12px;">
+            <button type="button" class="btn btn-sm" onclick="copyWhatsAppText()">📱 WhatsApp İçin Soruları Kopyala</button>
+          </div>
+        </div>
+        <div id="anketChairPreview"></div>
+      </div>
+
+      <form id="surveyForm" onsubmit="saveResponse(event)">
+        <div class="card">
+          <h3>1. Kişisel Bilgiler (Ön Sorular)</h3>
+          <div class="row">
+            <div>
+              <label>Cinsiyet *</label>
+              <select id="fCinsiyet" required>
+                <option value="">Seçiniz</option>
+                <option value="Kadın">Kadın</option>
+                <option value="Erkek">Erkek</option>
+              </select>
+            </div>
+            <div>
+              <label>Yaş *</label>
+              <input type="number" id="fYas" required min="15" max="99" placeholder="Örn: 32">
+            </div>
+            <div>
+              <label>Boy (cm) *</label>
+              <input type="number" id="fBoy" required min="120" max="220" placeholder="Örn: 175">
+            </div>
+            <div>
+              <label>Kilo (kg) *</label>
+              <input type="number" id="fKilo" required min="35" max="200" placeholder="Örn: 74">
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Günlük Ortalama Oturma Süresi *</label>
+              <select id="fSure" required>
+                <option value="">Seçiniz</option>
+                <option>2 saatten az</option>
+                <option>2 - 5 saat</option>
+                <option>5 - 8 saat</option>
+                <option>8 saatten fazla</option>
+              </select>
+            </div>
+            <div>
+              <label>Bilinen Bel/Boyun/Omurga Hassasiyeti *</label>
+              <select id="fHassas" required>
+                <option value="Hayır">Hayır</option>
+                <option value="Evet">Evet</option>
+              </select>
+            </div>
+            <div>
+              <label>Eğitim Durumu *</label>
+              <select id="fEgitim" required>
+                <option value="">Seçiniz</option>
+                <option>İlköğretim / Ortaokul</option>
+                <option>Lise</option>
+                <option>Ön Lisans</option>
+                <option>Lisans (Üniversite)</option>
+                <option>Yüksek Lisans / Doktora</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>2. Oturma ve Sırt Deneyimi (1: Kesinlikle Katılmıyorum — 5: Kesinlikle Katılıyorum)</h3>
+          <div id="anketSorularContainer"></div>
+        </div>
+
+        <div class="card">
+          <h3>3. İlk İzlenim Fiziksel His Taraması (1: Hiç Hissetmiyorum — 5: Şiddetli Baskı/Ağrı)</h3>
+          <div id="anketBaskiContainer"></div>
+        </div>
+
+        <div class="card">
+          <h3>4. Genel Değerlendirme</h3>
+          <div class="row">
+            <div>
+              <label>Genel Oturma Konforu Puanı (1 - 10 Arası) *</label>
+              <input type="number" id="fGenel" min="1" max="10" required placeholder="1 = Çok Rahatsız, 10 = Mükemmel">
+            </div>
+            <div>
+              <label>İlk Oturduğum Anda Fiziksel Rahatlama Hissi (1 - 5) *</label>
+              <input type="number" id="fRahatlama" min="1" max="5" required placeholder="1 - 5 arası">
+            </div>
+          </div>
+          <label>En Çok Beğenilen / Mutlaka İyileştirilmesi Gereken Özellik (Katılımcı Yorumu)</label>
+          <textarea id="fYorum" rows="2" placeholder="Varsa kısa notunuzu yazın..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-green" style="width:100%; justify-content:center; padding:14px; font-size:16px;">✅ Yanıtı Bu Sandalyeye Kaydet</button>
+      </form>
+    </div>
+
+    <!-- 2. ANALİZ & KARAR -->
+    <div id="tabAnaliz" class="hidden">
+      <div class="card card-soft">
+        <label>Analiz Edilecek Sandalye Modelini Seçin:</label>
+        <select id="analizModelSelect" onchange="renderAnalysis()"></select>
+        <div id="analizChairPreview"></div>
+      </div>
+      <div id="analizSonuc"></div>
+    </div>
+
+    <!-- 3. SANDALYE MODELLERİ & FOTOĞRAF -->
+    <div id="tabModeller" class="hidden">
+      <div class="card">
+        <h3>Yeni Sandalye Modeli & Fotoğrafı Ekle</h3>
+        <div class="row">
+          <div>
+            <label>Model Adı (Örn: Ofis Koltuğu X-200) *</label>
+            <input type="text" id="yeniModelAdi" placeholder="Model adı yazın...">
+          </div>
+          <div>
+            <label>Sandalye Fotoğrafı (İsteğe Bağlı)</label>
+            <input type="file" id="yeniModelFoto" accept="image/*">
+          </div>
+        </div>
+        <button class="btn" onclick="addModel()">➕ Modeli ve Fotoğrafı Kaydet</button>
+      </div>
+      <div class="card">
+        <h3>Kayıtlı Sandalyeler</h3>
+        <div class="model-grid" id="modelListesi"></div>
+      </div>
+    </div>
+
+    <!-- 4. SORULARI EKLE / ÇIKAR -->
+    <div id="tabSorular" class="hidden">
+      <div class="card">
+        <h3>Yeni Soru Ekle</h3>
+        <label>Soru Metni (1 - 5 Likert)</label>
+        <input type="text" id="yeniSoruMetni" placeholder="Örn: Sandalyenin kumaşı terletme yapmıyor.">
+        <label>Düşük Puan Gelirse Arka Planda Önerilecek Müdahale Notu</label>
+        <input type="text" id="yeniSoruMudahale" placeholder="Örn: Nefes alan file veya dokuma kumaşa geçilmeli.">
+        <label style="display:flex; align-items:center; gap:6px; margin-bottom:12px;">
+          <input type="checkbox" id="yeniSoruZorunlu" checked style="width:auto; margin:0;"> Zorunlu soru olsun
+        </label>
+        <button class="btn" onclick="addQuestion()">➕ Soruyu Ankete Ekle</button>
+      </div>
+      <div class="card">
+        <h3>Mevcut Sorular</h3>
+        <div id="soruListesi"></div>
+      </div>
+      <div class="card card-soft">
+        <h3>🔑 Yönetici Şifresini Değiştir</h3>
+        <div class="row">
+          <div><label>Mevcut Şifre</label><input type="password" id="eskiSifre" placeholder="Mevcut şifre"></div>
+          <div><label>Yeni Şifre</label><input type="password" id="yeniSifre" placeholder="Yeni şifre (en az 3 karakter)"></div>
+        </div>
+        <button class="btn btn-sm" onclick="changeAdminPassword()">Şifreyi Güncelle</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SORU DÜZENLEME MODALI -->
+<div id="editQModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeEditQModal()">
+  <div class="modal-box">
+    <h2 style="margin:0 0 12px; font-size:19px; color:#0f296b;">✏️ Soruyu Revize Et (<span id="editQId"></span>)</h2>
+    <form onsubmit="saveEditQuestion(event)">
+      <label>Soru Metni *</label>
+      <textarea id="editQMetin" rows="3" required></textarea>
+      <label>Düşük Puan Gelirse Önerilecek Müdahale Notu</label>
+      <input type="text" id="editQMudahale">
+      <label style="display:flex; align-items:center; gap:8px; margin:8px 0 16px; cursor:pointer;">
+        <input type="checkbox" id="editQZorunlu" style="width:auto; margin:0;"> Bu soru zorunlu olsun (İşaretli değilse isteğe bağlı olur)
+      </label>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn btn-gray btn-sm" onclick="closeEditQModal()">İptal</button>
+        <button type="submit" class="btn btn-green btn-sm">💾 Değişiklikleri Kaydet</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ŞİFRE GİRİŞ MODALI -->
+<div id="authModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeAuthModal()">
+  <div class="modal-box" style="max-width:380px;">
+    <h2 style="margin:0 0 8px; font-size:19px; color:#0f296b;">🔒 Yönetici Girişi</h2>
+    <p style="font-size:13.5px; color:#475569; margin:0 0 14px;">Analiz, Model ve Soru yönetimi sekmelerine erişmek için yönetici şifresini girin.</p>
+    <form onsubmit="submitAuth(event)">
+      <input type="password" id="authPwdInput" placeholder="Şifre..." required autofocus>
+      <div id="authErr" style="color:#dc2626; font-size:13px; margin-bottom:10px; display:none;"></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn btn-gray btn-sm" onclick="closeAuthModal()">İptal</button>
+        <button type="submit" class="btn btn-sm">Giriş Yap</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- EKİP PAYLAŞIM MODALI -->
+<div id="shareModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeShareModal()">
+  <div class="modal-box">
+    <h2 style="margin:0 0 8px; font-size:19px; color:#0f172a;">🌐 Ekip Paylaşım Bağlantıları</h2>
+    <p style="font-size:13.5px; color:#475569; margin:0 0 16px;">Aynı ağdaki çalışma arkadaşlarınız bu adreslerden biriyle tarayıcıdan bağlanabilir:</p>
+    <label>1. Bilgisayar Adı ile:</label>
+    <div class="copy-row">
+      <input type="text" id="shareHostUrl" readonly onclick="this.select()">
+      <button class="btn btn-gray btn-sm" style="padding:10px 14px;" onclick="copyUrlField('shareHostUrl')">Kopyala</button>
+    </div>
+    <label>2. Güncel IP ile:</label>
+    <div class="copy-row">
+      <input type="text" id="shareIpUrl" readonly onclick="this.select()">
+      <button class="btn btn-gray btn-sm" style="padding:10px 14px;" onclick="copyUrlField('shareIpUrl')">Kopyala</button>
+    </div>
+    <label>3. 🌍 İnternet / Mobil Veri Online Anket Linki (Her Yerden Açılır):</label>
+    <div class="copy-row">
+      <input type="text" id="shareMobileUrl" readonly onclick="this.select()" placeholder="Online bağlantı hazırlanıyor...">
+      <button class="btn btn-sm" style="padding:10px 14px;" onclick="copyUrlField('shareMobileUrl')">Kopyala</button>
+      <button class="btn btn-gray btn-sm" style="padding:10px 12px;" onclick="openShareModal()" title="Yenile">🔄</button>
+    </div>
+    <div style="text-align:center; margin: 10px 0;">
+      <img id="shareQrImg" alt="QR Kod" style="width:130px; height:130px; border:1px solid #cbd5e1; border-radius:8px; padding:4px; background:#fff;" onerror="this.style.display='none'">
+      <div style="font-size:11.5px; color:#64748b; margin-top:4px;">Telefonun kendi internetiyle (4.5G/5G) veya Wi-Fi ile okutup anketi açabilirsiniz</div>
+    </div>
+    <div style="text-align:right; margin-top:10px;">
+      <button class="btn btn-gray btn-sm" style="background:#fff; color:#0f172a; border:1px solid #cbd5e1;" onclick="closeShareModal()">Kapat</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const BOLGELER = ['Boyun ve Ense', 'Omuzlar', 'Üst Sırt', 'Bel (Alt Sırt)', 'Kalça / Oturma Kemikleri', 'Uyluk ve Diz Arkası'];
+  let DB = { modeller: [], sorular: [], yanitlar: [] };
+  let katilimciModu = false;
+  let isAdminUnlocked = sessionStorage.getItem('adminUnlocked') === '1';
+  let pendingTab = null;
+
+  async function api(url, opts) {
+    const res = await fetch(url, opts);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'İşlem hatası');
+    return data;
+  }
+
+  async function init() {
+    DB = await api('/api/data');
+    renderAll();
+    updateLockUI();
+    const params = new URLSearchParams(window.location.search);
+    const urlModel = params.get('model');
+    if (urlModel && DB.modeller.some(m => m.name === urlModel)) {
+      document.getElementById('anketModelSelect').value = urlModel;
+      updateSelectedChairPreview('anket');
+    }
+    if (params.get('mod') === 'anket') {
+      toggleKatilimciModu();
+      document.getElementById('cikisKatilimciBtn').classList.add('hidden');
+    }
+  }
+
+  function updateLockUI() {
+    document.getElementById('kilitleBtn').classList.toggle('hidden', !isAdminUnlocked);
+  }
+
+  function showTab(tabId, btn) {
+    if (tabId !== 'tabGiris' && !isAdminUnlocked) {
+      pendingTab = { tabId, btn };
+      document.getElementById('authErr').style.display = 'none';
+      document.getElementById('authPwdInput').value = '';
+      document.getElementById('authModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('authPwdInput').focus(), 50);
+      return;
+    }
+    ['tabGiris', 'tabAnaliz', 'tabModeller', 'tabSorular'].forEach(t => document.getElementById(t).classList.add('hidden'));
+    document.getElementById(tabId).classList.remove('hidden');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    if (tabId === 'tabAnaliz') renderAnalysis();
+  }
+
+  function closeAuthModal() {
+    document.getElementById('authModal').classList.add('hidden');
+    pendingTab = null;
+  }
+
+  async function submitAuth(e) {
+    e.preventDefault();
+    const password = document.getElementById('authPwdInput').value;
+    try {
+      await api('/api/auth/verify', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ password }) });
+      isAdminUnlocked = true;
+      sessionStorage.setItem('adminUnlocked', '1');
+      updateLockUI();
+      const target = pendingTab;
+      closeAuthModal();
+      if (target && target.tabId === 'UNLOCK_ADMIN') {
+        toggleKatilimciModu();
+      } else if (target) {
+        showTab(target.tabId, target.btn);
+      }
+    } catch (err) {
+      const el = document.getElementById('authErr');
+      el.innerText = err.message;
+      el.style.display = 'block';
+    }
+  }
+
+  function lockAdmin() {
+    isAdminUnlocked = false;
+    sessionStorage.removeItem('adminUnlocked');
+    updateLockUI();
+    showTab('tabGiris', document.querySelector('.tab-btn'));
+  }
+
+  async function changeAdminPassword() {
+    const oldPassword = document.getElementById('eskiSifre').value;
+    const newPassword = document.getElementById('yeniSifre').value;
+    try {
+      await api('/api/auth/change-password', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ oldPassword, newPassword }) });
+      document.getElementById('eskiSifre').value = '';
+      document.getElementById('yeniSifre').value = '';
+      alert('✅ Yönetici şifresi başarıyla güncellendi!');
+    } catch (err) { alert(err.message); }
+  }
+
+  function toggleKatilimciModu() {
+    if (katilimciModu && !isAdminUnlocked) {
+      pendingTab = { tabId: 'UNLOCK_ADMIN', btn: null };
+      document.getElementById('authErr').style.display = 'none';
+      document.getElementById('authPwdInput').value = '';
+      document.getElementById('authModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('authPwdInput').focus(), 50);
+      return;
+    }
+    katilimciModu = !katilimciModu;
+    if (katilimciModu) {
+      isAdminUnlocked = false;
+      sessionStorage.removeItem('adminUnlocked');
+      updateLockUI();
+    }
+    document.getElementById('anaSekmeler').classList.toggle('hidden', katilimciModu);
+    document.getElementById('ustAraclar').classList.toggle('hidden', katilimciModu);
+    document.getElementById('modelSecimSatiri').classList.toggle('hidden', katilimciModu);
+    document.getElementById('cikisKatilimciBtn').classList.toggle('hidden', !katilimciModu);
+    document.getElementById('ustAltBaslik').innerText = katilimciModu
+      ? 'Katılımcı Doldurma Modu (Model kilitli, analizler gizlidir)'
+      : 'Akademik Ergonomi Testi, Müdahale Haritası ve Ürün Onay Sistemi';
+    if (katilimciModu) showTab('tabGiris', document.querySelector('.tab-btn'));
+  }
+
+  function getChairImgHtml(modelObj, extraText) {
+    const img = modelObj && modelObj.image
+      ? `<div class="chair-thumb-wrap"><img class="chair-thumb" src="/uploads/${modelObj.image}" alt="${modelObj.name}"></div>`
+      : `<div class="chair-placeholder">🪑</div>`;
+    return `<div class="chair-preview">${img}<div><div style="font-size:17px; font-weight:700; color:#0b1f44;">${modelObj ? modelObj.name : ''}</div><div style="font-size:13px; color:#475569; margin-top:4px;">${extraText}</div></div></div>`;
+  }
+
+  function updateSelectedChairPreview(target) {
+    const selId = target === 'anket' ? 'anketModelSelect' : 'analizModelSelect';
+    const boxId = target === 'anket' ? 'anketChairPreview' : 'analizChairPreview';
+    const name = document.getElementById(selId).value;
+    const mObj = DB.modeller.find(m => m.name === name);
+    if (!mObj) { document.getElementById(boxId).innerHTML = ''; return; }
+    const cnt = DB.yanitlar.filter(y => y.model === name).length;
+    document.getElementById(boxId).innerHTML = getChairImgHtml(mObj, `Bu model için kayıtlı yanıt sayısı: <strong>${cnt}</strong>`);
+  }
+
+  function renderAll() {
+    const s1 = document.getElementById('anketModelSelect');
+    const s2 = document.getElementById('analizModelSelect');
+    const prevS1 = s1.value, prevS2 = s2.value;
+    s1.innerHTML = ''; s2.innerHTML = '';
+    DB.modeller.forEach(m => {
+      s1.innerHTML += `<option value="${m.name}">${m.name}</option>`;
+      s2.innerHTML += `<option value="${m.name}">${m.name}</option>`;
+    });
+    if (DB.modeller.some(m => m.name === prevS1)) s1.value = prevS1;
+    if (DB.modeller.some(m => m.name === prevS2)) s2.value = prevS2;
+
+    updateSelectedChairPreview('anket');
+    updateSelectedChairPreview('analiz');
+
+    const ml = document.getElementById('modelListesi');
+    ml.innerHTML = DB.modeller.map((m, idx) => {
+      const cnt = DB.yanitlar.filter(y => y.model === m.name).length;
+      const thumb = m.image
+        ? `<div class="chair-thumb-wrap"><img class="chair-thumb" src="/uploads/${m.image}" alt="${m.name}"></div>`
+        : `<div class="chair-placeholder">🪑</div>`;
+      return `<div class="model-card">
+        ${thumb}
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="color:#0b1f44; font-size:15px;">${m.name}</strong>
+          <span class="pill">${cnt} Yanıt</span>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <input type="file" id="fotoInp_${idx}" accept="image/*" class="hidden" onchange="uploadModelImage(${idx}, this)">
+          <button class="btn btn-sm" onclick="document.getElementById('fotoInp_${idx}').click()">📷 Fotoğraf Değiştir</button>
+          <button class="btn btn-red btn-sm" onclick="deleteModel(${idx})">Sil</button>
+        </div>
+      </div>`;
+    }).join('');
+
+    const sc = document.getElementById('anketSorularContainer');
+    sc.innerHTML = DB.sorular.filter(s => s.aktif).map(s => {
+      let opts = '';
+      for (let i = 1; i <= 5; i++) {
+        opts += `<label class="scale-opt"><input type="radio" name="q_${s.id}" value="${i}" ${s.zorunlu ? 'required' : ''}>${i}</label>`;
+      }
+      return `<div class="q-item"><label>${s.metin} ${s.zorunlu ? '*' : '<span class="pill">İsteğe Bağlı</span>'}</label><div class="scale-row">${opts}</div></div>`;
+    }).join('');
+
+    const bc = document.getElementById('anketBaskiContainer');
+    bc.innerHTML = BOLGELER.map((b, idx) => {
+      let opts = '';
+      for (let i = 1; i <= 5; i++) {
+        opts += `<label class="scale-opt"><input type="radio" name="b_${idx}" value="${i}" required>${i}</label>`;
+      }
+      return `<div class="q-item"><label>${b} *</label><div class="scale-row">${opts}</div></div>`;
+    }).join('');
+
+    const sl = document.getElementById('soruListesi');
+    sl.innerHTML = DB.sorular.map(s => `
+      <div class="q-item" style="opacity:${s.aktif ? 1 : 0.55}">
+        <div style="display:flex; justify-content:space-between; gap:10px; align-items:start;">
+          <div>
+            <strong>${s.id}:</strong> ${s.metin} ${s.zorunlu ? '<span class="pill">Zorunlu</span>' : '<span class="pill">Opsiyonel</span>'}
+            <div style="font-size:12.5px; color:#475569; margin-top:4px;">🛠️ Müdahale Notu: ${s.mudahale}</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-shrink:0; flex-wrap:wrap;">
+            <button class="btn btn-sm" onclick="openEditQModal('${s.id}')">✏️ Düzenle</button>
+            <button class="btn btn-gray btn-sm" onclick="toggleQuestion('${s.id}')">${s.aktif ? 'Çıkar (Pasif)' : 'Geri Ekle'}</button>
+            <button class="btn btn-red btn-sm" onclick="deleteQuestion('${s.id}')">Sil</button>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  async function addModel() {
+    const inp = document.getElementById('yeniModelAdi');
+    const fileInp = document.getElementById('yeniModelFoto');
+    const name = inp.value.trim();
+    if (!name) return alert('Model adı yazın.');
+    const fd = new FormData();
+    fd.append('name', name);
+    if (fileInp.files[0]) fd.append('image', fileInp.files[0]);
+    try {
+      DB = await api('/api/models', { method: 'POST', body: fd });
+      inp.value = '';
+      fileInp.value = '';
+      renderAll();
+      document.getElementById('anketModelSelect').value = name;
+      document.getElementById('analizModelSelect').value = name;
+      updateSelectedChairPreview('anket');
+    } catch (e) { alert(e.message); }
+  }
+
+  async function uploadModelImage(idx, fileInput) {
+    if (!fileInput.files[0]) return;
+    const fd = new FormData();
+    fd.append('image', fileInput.files[0]);
+    try {
+      DB = await api(`/api/models/${idx}/image`, { method: 'POST', body: fd });
+      renderAll();
+    } catch (e) { alert(e.message); }
+  }
+
+  async function deleteModel(idx) {
+    const m = DB.modeller[idx];
+    if (!confirm(`"${m.name}" modelini silmek istediğinize emin misiniz?`)) return;
+    DB = await api(`/api/models/${idx}`, { method: 'DELETE' });
+    renderAll();
+  }
+
+  async function addQuestion() {
+    const metin = document.getElementById('yeniSoruMetni').value.trim();
+    const mudahale = document.getElementById('yeniSoruMudahale').value.trim();
+    const zorunlu = document.getElementById('yeniSoruZorunlu').checked;
+    if (!metin) return alert('Soru metni girin.');
+    try {
+      DB = await api('/api/questions', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ metin, mudahale, zorunlu }) });
+      document.getElementById('yeniSoruMetni').value = '';
+      document.getElementById('yeniSoruMudahale').value = '';
+      renderAll();
+    } catch (e) { alert(e.message); }
+  }
+
+  let editingQId = null;
+
+  function openEditQModal(id) {
+    const s = DB.sorular.find(x => x.id === id);
+    if (!s) return;
+    editingQId = id;
+    document.getElementById('editQId').innerText = id;
+    document.getElementById('editQMetin').value = s.metin;
+    document.getElementById('editQMudahale').value = s.mudahale;
+    document.getElementById('editQZorunlu').checked = !!s.zorunlu;
+    document.getElementById('editQModal').classList.remove('hidden');
+  }
+
+  function closeEditQModal() {
+    document.getElementById('editQModal').classList.add('hidden');
+    editingQId = null;
+  }
+
+  async function saveEditQuestion(e) {
+    e.preventDefault();
+    if (!editingQId) return;
+    const metin = document.getElementById('editQMetin').value.trim();
+    const mudahale = document.getElementById('editQMudahale').value.trim();
+    const zorunlu = document.getElementById('editQZorunlu').checked;
+    try {
+      DB = await api(`/api/questions/${editingQId}`, {
+        method: 'PUT',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ metin, mudahale, zorunlu })
+      });
+      closeEditQModal();
+      renderAll();
+    } catch (err) { alert(err.message); }
+  }
+
+  async function toggleQuestion(id) {
+    DB = await api(`/api/questions/${id}/toggle`, { method: 'POST' });
+    renderAll();
+  }
+
+  async function deleteQuestion(id) {
+    if (!confirm('Bu soruyu kalıcı olarak silmek istiyor musunuz?')) return;
+    DB = await api(`/api/questions/${id}`, { method: 'DELETE' });
+    renderAll();
+  }
+
+  async function saveResponse(e) {
+    e.preventDefault();
+    const model = document.getElementById('anketModelSelect').value;
+    if (!model) return alert('Önce bir sandalye modeli ekleyin/seçin.');
+
+    const likert = {};
+    DB.sorular.filter(s => s.aktif).forEach(s => {
+      const el = document.querySelector(`input[name="q_${s.id}"]:checked`);
+      if (el) likert[s.id] = Number(el.value);
+    });
+
+    const baski = {};
+    BOLGELER.forEach((b, idx) => {
+      const el = document.querySelector(`input[name="b_${idx}"]:checked`);
+      if (el) baski[b] = Number(el.value);
+    });
+
+    const payload = {
+      model,
+      cinsiyet: document.getElementById('fCinsiyet').value,
+      egitim: document.getElementById('fEgitim').value,
+      yas: Number(document.getElementById('fYas').value),
+      boy: Number(document.getElementById('fBoy').value),
+      kilo: Number(document.getElementById('fKilo').value),
+      sure: document.getElementById('fSure').value,
+      hassasiyet: document.getElementById('fHassas').value,
+      genelPuan: Number(document.getElementById('fGenel').value),
+      rahatlama: Number(document.getElementById('fRahatlama').value),
+      yorum: document.getElementById('fYorum').value.trim(),
+      likert,
+      baski
+    };
+
+    const res = await api('/api/responses', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) });
+    DB = res.data;
+    document.getElementById('surveyForm').reset();
+    alert('✅ Yanıt "' + model + '" için kaydedildi!');
+    renderAll();
+  }
+
+  function renderAnalysis() {
+    updateSelectedChairPreview('analiz');
+    const model = document.getElementById('analizModelSelect').value;
+    const div = document.getElementById('analizSonuc');
+    if (!model) { div.innerHTML = '<div class="card">Önce bir sandalye modeli seçin.</div>'; return; }
+
+    const list = DB.yanitlar.filter(y => y.model === model);
+    if (list.length === 0) {
+      div.innerHTML = `<div class="card">
+        <h3>Bu sandalye için henüz kayıtlı anket yanıtı yok.</h3>
+        <p style="color:#475569; margin-bottom:12px;">Grafiklerin, "Ne Yapılmalı?" yorumlarının ve Onay/Ret kararının oluşması için <strong>✍️ Anket Sor & Kaydet</strong> sekmesinden en az 1 yanıt girmeniz gerekir.</p>
+        <button class="btn btn-sm" onclick="loadDemoData()">🧪 Sistemi Görmek İçin Örnek 8 Yanıt (4 Kadın + 4 Erkek) Ekle</button>
+      </div>`;
+      return;
+    }
+
+    let kCount = 0, eCount = 0, kSum = 0, kN = 0, eSum = 0, eN = 0, gSum = 0, allSum = 0, allN = 0;
+    const qTot = {}, bTot = {};
+
+    list.forEach(r => {
+      gSum += r.genelPuan;
+      if (r.cinsiyet === 'Kadın') kCount++; else eCount++;
+      Object.entries(r.likert).forEach(([qId, val]) => {
+        qTot[qId] = qTot[qId] || { sum: 0, n: 0 };
+        qTot[qId].sum += val; qTot[qId].n++;
+        allSum += val; allN++;
+        if (r.cinsiyet === 'Kadın') { kSum += val; kN++; } else { eSum += val; eN++; }
+      });
+      Object.entries(r.baski).forEach(([b, val]) => {
+        bTot[b] = bTot[b] || { sum: 0, n: 0 };
+        bTot[b].sum += val; bTot[b].n++;
+      });
+    });
+
+    const genelOrt = +(gSum / list.length).toFixed(2);
+    const likertOrt = allN ? +(allSum / allN).toFixed(2) : 0;
+    const kOrt = kN ? +(kSum / kN).toFixed(2) : 0;
+    const eOrt = eN ? +(eSum / eN).toFixed(2) : 0;
+    const cinsFark = (kCount > 0 && eCount > 0) ? +Math.abs(kOrt - eOrt).toFixed(2) : 0;
+
+    let saglamlikOrt = 5;
+    const mudahaleler = [];
+    const soruTablo = [];
+
+    Object.entries(qTot).forEach(([qId, d]) => {
+      const ort = +(d.sum / d.n).toFixed(2);
+      if (qId === 'S14') saglamlikOrt = ort;
+      const qObj = DB.sorular.find(x => x.id === qId) || { metin: qId, mudahale: 'Tasarım/ergonomi incelenmeli.' };
+      soruTablo.push({ id: qId, metin: qObj.metin, ort });
+      if (ort < 3.8) mudahaleler.push({ key: qId, kaynak: `${qId}: ${qObj.metin}`, ort, oneri: qObj.mudahale });
+    });
+
+    let maxBaski = 0;
+    Object.entries(bTot).forEach(([b, d]) => {
+      const ort = +(d.sum / d.n).toFixed(2);
+      if (ort > maxBaski) maxBaski = ort;
+      if (ort > 1.8) mudahaleler.push({ key: `BASKI_${b}`, kaynak: `Bölgesel Baskı/Ağrı (${b})`, ort, oneri: `${b} bölgesine temas eden sandalye parçası/desteği revize edilmeli.` });
+    });
+
+    let karar = 'ONAY';
+    let kararMesaj = '🟢 TÜKETİCİYE ULAŞABİLİR (GO): Tüm ergonomik hedefler ve konfor eşikleri karşılandı.';
+    let neYapilmali = 'Ürün ergonomik olarak pazara hazırdır. Seri üretime / satışa geçilebilir.';
+    if (genelOrt < 6.5 || maxBaski >= 2.5 || saglamlikOrt < 4.0) {
+      karar = 'RET';
+      kararMesaj = '🔴 TÜKETİCİYE ULAŞMAMALI (NO-GO): Kritik konfor, baskı veya sağlamlık eşiği aşılamadı. Revizyon şart.';
+      neYapilmali = 'Kesinlikle satışa çıkarılmamalı. İade ve müşteri şikayeti riski çok yüksektir; iskelet, kalıp veya sünger kökten revize edilmelidir.';
+    } else if (genelOrt < 7.5 || likertOrt < 4.0 || maxBaski > 1.5 || cinsFark >= 0.5 || saglamlikOrt < 4.5 || mudahaleler.length > 0) {
+      karar = 'REVIZYON';
+      kararMesaj = '🟡 KOŞULLU ONAY (MÜDAHALE GEREKLİ): Aşağıdaki noktalara müdahale edilip tekrar test edilmeli.';
+      neYapilmali = 'Tüketiciye henüz sunulmamalı. Aşağıdaki aksiyon listesindeki parçalara müdahale edilip revize ürünle tekrar 4 Kadın + 4 Erkek testi yapılmalıdır.';
+    }
+
+    // AKILLI ERGONOMİ YORUMLARI
+    const yorumListesi = [];
+    if (cinsFark >= 0.5) {
+      const dusukGrup = kOrt < eOrt ? 'Kadın' : 'Erkek';
+      yorumListesi.push(`<strong>Cinsiyet Dengesi Uyarısı:</strong> ${dusukGrup} kullanıcıların memnuniyeti diğer gruba göre belirgin düşük (${kOrt} vs ${eOrt}). Oturma derinliği, sırtlık kavisi veya yükseklik ayarı ${dusukGrup.toLowerCase()} antropometrisine göre revize edilmeli.`);
+    }
+    const agirlar = list.filter(r => r.kilo >= 80);
+    if (agirlar.length > 0) {
+      const agirMinder = agirlar.map(r => r.likert['S1']).filter(Boolean);
+      const ortAgir = agirMinder.length ? agirMinder.reduce((a,b)=>a+b,0)/agirMinder.length : 5;
+      if (ortAgir < 3.8) yorumListesi.push(`<strong>Sünger / Ağırlık Yorumu:</strong> 80 kg ve üzeri katılımcılarda oturma minderi puanı düşük (${ortAgir.toFixed(1)}/5). Oturum süngeri dansitesi (DNS) ve kalınlığı artırılmalı.`);
+    }
+    const kisalar = list.filter(r => r.boy <= 168);
+    if (kisalar.length > 0) {
+      const kisaDerinlik = kisalar.map(r => r.likert['S2']).filter(Boolean);
+      const ortKisa = kisaDerinlik.length ? kisaDerinlik.reduce((a,b)=>a+b,0)/kisaDerinlik.length : 5;
+      if (ortKisa < 3.8) yorumListesi.push(`<strong>Boy / Derinlik Yorumu:</strong> 168 cm ve altı katılımcılarda diz arkası baskısı / oturma derinliği puanı düşük (${ortKisa.toFixed(1)}/5). Oturum tablası 2-4 cm kısaltılmalı.`);
+    }
+    if ((bTot['Bel (Alt Sırt)'] && (bTot['Bel (Alt Sırt)'].sum / bTot['Bel (Alt Sırt)'].n) > 1.8) || (qTot['S6'] && (qTot['S6'].sum / qTot['S6'].n) < 3.8)) {
+      yorumListesi.push(`<strong>Arka Sırt / Bel Yorumu:</strong> Bel bölgesinde destek yetersizliği veya baskı tespit edildi. Arka sırt süngeri kalınlaştırılmalı ve bel (lomber) kavisi omurgayı kavrayacak şekilde yumuşatılmalıdır.`);
+    }
+    if ((bTot['Kalça / Oturma Kemikleri'] && (bTot['Kalça / Oturma Kemikleri'].sum / bTot['Kalça / Oturma Kemikleri'].n) > 1.8) || (qTot['S1'] && (qTot['S1'].sum / qTot['S1'].n) < 3.8)) {
+      yorumListesi.push(`<strong>Oturum Minderi Yorumu:</strong> Oturma bölgesinde sertlik/basınç sorunu var. Oturum süngeri kalınlaştırılmalı veya daha yüksek konforlu çift katman süngere geçilmelidir.`);
+    }
+    if (yorumListesi.length === 0 && karar === 'ONAY') {
+      yorumListesi.push('Tüm vücut ölçülerinde (kadın/erkek, farklı boy ve kilolarda) dengeli ve yüksek konfor elde edildi. Ek tasarım müdahalesine gerek görülmedi.');
+    }
+
+    let html = `<div class="badge ${karar}">${kararMesaj}</div>`;
+    if (kCount < 4 || eCount < 4) {
+      html += `<div class="badge REVIZYON">⚠️ Örneklem Uyarısı: En az 4 Kadın + 4 Erkek testi önerilir. (Şu an: ${kCount} Kadın, ${eCount} Erkek)</div>`;
+    }
+
+    html += `<div class="stats">
+      <div class="stat-box"><div class="stat-val">${list.length}</div><div class="stat-lbl">Toplam Yanıt (${kCount}K / ${eCount}E)</div></div>
+      <div class="stat-box"><div class="stat-val">${genelOrt} / 10</div><div class="stat-lbl">Genel Konfor (Hedef ≥ 7.5)</div></div>
+      <div class="stat-box"><div class="stat-val">${likertOrt} / 5</div><div class="stat-lbl">Ergonomi Ort. (Hedef ≥ 4.0)</div></div>
+      <div class="stat-box"><div class="stat-val">${kOrt} / ${eOrt}</div><div class="stat-lbl">Kadın / Erkek Ort.</div></div>
+      <div class="stat-box"><div class="stat-val">${maxBaski} / 5</div><div class="stat-lbl">Maks. Baskı (Hedef ≤ 1.5)</div></div>
+    </div>`;
+
+    html += `<div class="comment-box">
+      <div style="font-weight:800; color:#0f296b; font-size:15px;">🧭 Ne Yapılmalı? (Otomatik Ergonomi Yorumu)</div>
+      <p style="margin:6px 0 8px; font-weight:600; color:#1e293b;">${neYapilmali}</p>
+      <ul>${yorumListesi.map(y => `<li>${y}</li>`).join('')}</ul>
+    </div>`;
+
+    // GRAFİK 1: ERGONOMİ KRİTERLERİ ÇUBUK GRAFİĞİ
+    html += `<div class="card"><h3>📊 Ergonomi Kriterleri Puan Grafiği (Hedef ≥ 4.0)</h3>`;
+    soruTablo.forEach(s => {
+      const pct = Math.min(100, Math.round((s.ort / 5) * 100));
+      const color = s.ort >= 4.0 ? '#16a34a' : (s.ort >= 3.5 ? '#d97706' : '#dc2626');
+      html += `<div class="chart-row" title="${s.metin}">
+        <div class="chart-label">${s.id}: ${s.metin}</div>
+        <div class="chart-track"><div class="chart-fill" style="width:${pct}%; background:${color};"></div></div>
+        <div class="chart-val">${s.ort} / 5</div>
+      </div>`;
+    });
+    html += `</div>`;
+
+    // GRAFİK 2: BÖLGESEL BASKI / AĞRI GRAFİĞİ
+    html += `<div class="card"><h3>🩺 Bölgesel Baskı / Ağrı Grafiği (Düşük Olması İyidir: Hedef ≤ 1.5)</h3>`;
+    Object.entries(bTot).forEach(([b, d]) => {
+      const ort = +(d.sum / d.n).toFixed(2);
+      const pct = Math.min(100, Math.round((ort / 5) * 100));
+      const color = ort <= 1.5 ? '#16a34a' : (ort <= 2.0 ? '#d97706' : '#dc2626');
+      html += `<div class="chart-row">
+        <div class="chart-label">${b}</div>
+        <div class="chart-track"><div class="chart-fill" style="width:${pct}%; background:${color};"></div></div>
+        <div class="chart-val">${ort} / 5</div>
+      </div>`;
+    });
+    html += `</div>`;
+
+    const modelNotlar = (DB.modelNotlari && DB.modelNotlari[model]) ? DB.modelNotlari[model] : {};
+    html += `<div class="card"><h3>🛠️ Sandalyenin Neresine, Nasıl Müdahale Edilmeli?</h3>`;
+    if (mudahaleler.length === 0) {
+      html += `<p style="color:#065f46; font-weight:700; margin:0 0 12px;">Tüm kriterler hedef eşiğin üzerinde. Müdahale gereken kritik bir nokta yok.</p>`;
+    } else {
+      html += `<table><tr><th>Sorunlu Kriter / Bölge</th><th>Ortalama</th><th>Sistem Önerisi</th><th>✍️ Sizin Müdahale Notunuz (Bu Sandalyeye Özel)</th></tr>` +
+        mudahaleler.map((m, idx) => {
+          const val = (modelNotlar[m.key] || '').replace(/"/g, '&quot;');
+          return `<tr>
+            <td>${m.kaynak}</td>
+            <td><strong>${m.ort}</strong></td>
+            <td>${m.oneri}</td>
+            <td style="min-width:250px;">
+              <div style="display:flex; gap:6px; align-items:center;">
+                <input type="text" id="noteInp_${idx}" value="${val}" placeholder="Örn: 35 DNS sünger + 2cm ped..." style="margin-bottom:0; font-size:13px; padding:6px 8px;">
+                <button class="btn btn-sm" onclick="saveModelNote('${model.replace(/'/g, "\\'")}', '${m.key.replace(/'/g, "\\'")}', 'noteInp_${idx}')">💾</button>
+              </div>
+            </td>
+          </tr>`;
+        }).join('') + `</table>`;
+    }
+    const genelNot = (modelNotlar['_genel'] || '').replace(/</g, '&lt;');
+    html += `<div style="margin-top:14px; padding-top:12px; border-top:1px solid #e2e8f0;">
+      <label>📝 Bu Sandalye İçin Genel Üretim / Revizyon Kararınız:</label>
+      <div style="display:flex; gap:8px; align-items:start;">
+        <textarea id="noteInp_genel" rows="2" placeholder="Örn: Numune-2 üretilecek, arka sünger 2 cm kalınlaştırılıp tekrar test edilecek..." style="margin-bottom:0;">${genelNot}</textarea>
+        <button class="btn btn-green btn-sm" style="height:42px; flex-shrink:0;" onclick="saveModelNote('${model.replace(/'/g, "\\'")}', '_genel', 'noteInp_genel')">💾 Kaydet</button>
+      </div>
+    </div></div>`;
+
+    html += `<div class="card"><h3>📋 Soru Bazlı Detay Skorlar</h3><table><tr><th>Soru</th><th>Ortalama (1-5)</th></tr>` +
+      soruTablo.map(s => `<tr><td><strong>${s.id}:</strong> ${s.metin}</td><td><strong>${s.ort}</strong></td></tr>`).join('') + `</table></div>`;
+
+    html += `<div class="card"><h3>👥 Kayıtlı Katılımcılar (${list.length})</h3><table><tr><th>Tarih</th><th>Cinsiyet</th><th>Eğitim</th><th>Yaş / Boy / Kilo</th><th>Genel Puan</th><th>Yorum</th><th>İşlem</th></tr>` +
+      list.map(r => `<tr><td>${r.tarih}</td><td>${r.cinsiyet}</td><td>${r.egitim || '-'}</td><td>${r.yas} / ${r.boy}cm / ${r.kilo}kg</td><td><strong>${r.genelPuan}/10</strong></td><td>${r.yorum || '-'}</td><td><button class="btn btn-red btn-sm" onclick="deleteResponse(${r.id})">Sil</button></td></tr>`).join('') + `</table></div>`;
+
+    div.innerHTML = html;
+  }
+
+  async function saveModelNote(model, key, inputId) {
+    const note = document.getElementById(inputId).value.trim();
+    try {
+      DB = await api('/api/model-notes', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ model, key, note })
+      });
+      alert('✅ Müdahale notu "' + model + '" için kaydedildi!');
+    } catch (err) { alert(err.message); }
+  }
+
+  async function loadDemoData() {
+    const model = document.getElementById('analizModelSelect').value;
+    if (!model) return;
+    const ornekler = [
+      { c: 'Kadın', y: 27, b: 162, k: 56, g: 6, s1: 4, s2: 2, s6: 3, bel: 3, kalca: 1 },
+      { c: 'Kadın', y: 31, b: 165, k: 60, g: 7, s1: 4, s2: 3, s6: 3, bel: 2, kalca: 1 },
+      { c: 'Kadın', y: 24, b: 160, k: 53, g: 6, s1: 4, s2: 2, s6: 2, bel: 3, kalca: 2 },
+      { c: 'Kadın', y: 35, b: 170, k: 64, g: 7, s1: 4, s2: 4, s6: 3, bel: 2, kalca: 1 },
+      { c: 'Erkek', y: 29, b: 178, k: 84, g: 7, s1: 3, s2: 4, s6: 4, bel: 2, kalca: 3 },
+      { c: 'Erkek', y: 38, b: 182, k: 91, g: 6, s1: 2, s2: 4, s6: 3, bel: 2, kalca: 3 },
+      { c: 'Erkek', y: 33, b: 175, k: 76, g: 8, s1: 4, s2: 5, s6: 4, bel: 1, kalca: 1 },
+      { c: 'Erkek', y: 41, b: 180, k: 86, g: 7, s1: 3, s2: 4, s6: 3, bel: 2, kalca: 2 }
+    ];
+    for (const o of ornekler) {
+      const likert = {};
+      DB.sorular.filter(s => s.aktif).forEach(s => {
+        likert[s.id] = s.id === 'S1' ? o.s1 : (s.id === 'S2' ? o.s2 : (s.id === 'S6' ? o.s6 : 4));
+      });
+      const baski = { 'Boyun ve Ense': 1, 'Omuzlar': 1, 'Üst Sırt': 1, 'Bel (Alt Sırt)': o.bel, 'Kalça / Oturma Kemikleri': o.kalca, 'Uyluk ve Diz Arkası': o.b <= 165 ? 3 : 1 };
+      const res = await api('/api/responses', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ model, cinsiyet: o.c, egitim: 'Lisans (Üniversite)', yas: o.y, boy: o.b, kilo: o.k, sure: '5 - 8 saat', hassasiyet: 'Hayır', genelPuan: o.g, rahatlama: 4, yorum: 'Örnek test kaydı', likert, baski })
+      });
+      DB = res.data;
+    }
+    renderAll();
+    renderAnalysis();
+  }
+
+  async function deleteResponse(id) {
+    if (!confirm('Bu katılımcı yanıtını silmek istiyor musunuz?')) return;
+    DB = await api(`/api/responses/${id}`, { method: 'DELETE' });
+    renderAll();
+    renderAnalysis();
+  }
+
+  function copyWhatsAppText() {
+    const model = document.getElementById('anketModelSelect').value;
+    let txt = `*${model} - Sandalye Konfor Anketi*\nLütfen sandalyeye oturup 3-5 dk bekledikten sonra ilk izleniminize göre yanıtlayın:\n\n`;
+    txt += `1) Cinsiyet / Yaş / Boy (cm) / Kilo (kg):\n2) Eğitim durumu:\n3) Günlük oturma süresi:\n4) Bel/boyun hassasiyetiniz var mı? (Evet/Hayır)\n\n`;
+    txt += `*Aşağıdaki maddeleri 1 (Hiç Katılmıyorum) - 5 (Tamamen Katılıyorum) arası puanlayın:*\n`;
+    DB.sorular.filter(s => s.aktif).forEach((s, i) => { txt += `${i + 1}. ${s.metin}\n`; });
+    txt += `\n*İlk birkaç dakikada baskı/gerginlik/ağrı var mı? (1: Hiç - 5: Şiddetli)*\n`;
+    txt += BOLGELER.join(' / ') + `\n\n*Genel Konfor Puanınız (1-10):*\n*En beğendiğiniz ve geliştirilmesi gereken özellik:*`;
+    navigator.clipboard.writeText(txt).then(() => alert('📱 WhatsApp soru metni kopyalandı! Yapıştırıp gönderebilirsiniz.'));
+  }
+
+  async function openShareModal() {
+    const info = await api('/api/network-info');
+    document.getElementById('shareHostUrl').value = info.hostnameUrl;
+    document.getElementById('shareIpUrl').value = info.ipUrl;
+    const selectedModel = document.getElementById('anketModelSelect').value;
+    const baseUrl = info.onlineUrl ? info.onlineUrl : (info.ipUrl + '/?mod=anket');
+    const mobileUrl = selectedModel ? (baseUrl + '&model=' + encodeURIComponent(selectedModel)) : baseUrl;
+    document.getElementById('shareMobileUrl').value = mobileUrl;
+    const qr = document.getElementById('shareQrImg');
+    qr.style.display = 'inline-block';
+    qr.src = '/api/qr?data=' + encodeURIComponent(mobileUrl);
+    document.getElementById('shareModal').classList.remove('hidden');
+  }
+
+  function closeShareModal() {
+    document.getElementById('shareModal').classList.add('hidden');
+  }
+
+  function copyUrlField(id) {
+    const val = document.getElementById(id).value;
+    navigator.clipboard.writeText(val).then(() => alert('Bağlantı kopyalandı: ' + val));
+  }
+
+  init();
+</script>
+</body>
+</html>
